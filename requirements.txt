@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+numpy
+pypdf
+pypdfium2
+openpyxl
+Pillow
+pytest
+httpx

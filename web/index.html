@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskShelf</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <h1>Knowledge bases</h1>
+  <ul id="bases"></ul>
+  <form id="new-base"><input id="new-name" placeholder="New knowledge base" maxlength="60" required aria-label="Name of new knowledge base"><button>Create</button></form>
+</aside>
+<main>
+  <p id="message" role="status"></p>
+  <p id="empty">Create a knowledge base to begin.</p>
+  <section id="workspace" hidden>
+    <header><h2 id="title"></h2>
+      <nav><button data-tab="ask">Ask</button><button data-tab="sources">Sources</button><button data-tab="settings">Settings</button></nav>
+    </header>
+    <div data-panel="ask">
+      <form id="ask"><textarea id="question" rows="3" maxlength="1200" placeholder="Ask about your documents" required aria-label="Question"></textarea><button>Ask</button></form>
+      <div id="answer"></div>
+    </div>
+    <div data-panel="sources" hidden>
+      <form id="add-files"><label>Files <input id="files" type="file" multiple></label><button>Add files</button></form>
+      <form id="add-folder"><input id="folder" placeholder="Full folder path, e.g. C:\Documents\HR" required aria-label="Folder path"><button>Add folder</button></form>
+      <form id="add-page"><input id="url" type="url" placeholder="https://public-page-address" required aria-label="Web page address"><button>Add web page</button></form>
+      <h3>MCP servers</h3>
+      <div id="servers"></div>
+      <details>
+        <summary>Add an MCP server</summary>
+        <form id="add-server" class="stack">
+          <label>Name <input name="name" maxlength="40" required></label>
+          <label>Kind <select name="kind"><option value="command">Program on this PC</option><option value="url">Web address</option></select></label>
+          <label data-kind="command">Command <input name="command" placeholder="npx -y @modelcontextprotocol/server-filesystem C:\Documents\HR"></label>
+          <label data-kind="command">Keys it needs, one NAME=value per line <textarea name="env" rows="2"></textarea></label>
+          <label data-kind="url" hidden>Address <input name="url" placeholder="https://server-address/mcp"></label>
+          <label data-kind="url" hidden>Access key, if it needs one <input name="token" type="password" autocomplete="off"></label>
+          <p class="muted">A program runs on this PC as you, so add only ones you trust. You will be asked to allow it in a Windows window, which may open behind the browser.</p>
+          <button>Add server</button>
+        </form>
+      </details>
+      <p id="index-error"></p>
+      <div id="sources"></div>
+      <div id="documents"></div>
+    </div>
+    <div data-panel="settings" hidden>
+      <form id="settings">
+        <label>Name <input name="name" maxlength="60" required></label>
+        <label>Answer language <input name="language" maxlength="60" placeholder="Same as the question"></label>
+        <label>Tone <input name="tone" maxlength="200" placeholder="For example: short and formal"></label>
+        <label>Special instructions <textarea name="instructions" rows="4" maxlength="4000"></textarea></label>
+        <label>Answer model <select name="chat_model"></select></label>
+        <label>Search model <select name="embed_model"></select></label>
+        <label>Refresh folders, web pages and server content
+          <select name="refresh_hours"><option value="0">Only when I press Refresh</option><option value="1">Every hour</option><option value="6">Every 6 hours</option><option value="24">Every day</option><option value="168">Every week</option></select></label>
+        <p class="muted">Happens while AskShelf is running. A server tool you added is called again each time.</p>
+        <label class="check"><input name="cag" type="checkbox"> CAG: read all documents for each question</label>
+        <p class="muted">For small knowledge bases, up to about 8 pages of text. The first question can take a few minutes on this PC, and follow-ups are much faster. Larger ones are searched as usual.</p>
+        <label class="check"><input name="ai_access" type="checkbox"> AI tools may read this knowledge base</label>
+        <p class="muted">For AI tools connected through MCP. A cloud AI tool receives the passages it asks for, so that text leaves this PC.</p>
+        <button>Save</button>
+      </form>
+      <button id="delete-base" class="danger">Delete this knowledge base</button>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

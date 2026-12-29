@@ -1,0 +1,7 @@
+.venv/
+data/
+reference/
+__pycache__/
+*.zip
+.superpowers/
+.claude/
